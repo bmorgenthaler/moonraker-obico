@@ -123,7 +123,7 @@ class JpegPoster:
                 if not self.app_model.printer_state.is_printing():
                     continue
 
-                interval_seconds = POST_PIC_INTERVAL_SECONDS
+                interval_seconds = self.config.primary_webcam_config.snapshot_interval_seconds or POST_PIC_INTERVAL_SECONDS
                 if not self.app_model.remote_status['viewing'] and not self.app_model.remote_status['should_watch']:
                     interval_seconds *= 12      # Slow down jpeg posting if needed
 

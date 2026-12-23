@@ -125,6 +125,19 @@ class WebcamConfig:
         return min(fps, 30)
 
     @property
+    def snapshot_interval_seconds(self):
+        # Seconds between snapshots posted to the server for failure detection
+        # while printing. None = use the built-in default.
+        try:
+            interval = self.webcam_config_section.getfloat('snapshot_interval_seconds', fallback=None)
+        except ValueError:
+            _logger.warning('Invalid snapshot_interval_seconds value. Using default.')
+            return None
+        if interval is None:
+            return None
+        return max(interval, 1.0)
+
+    @property
     def stream_url(self):
         return self.webcam_full_url(self.webcam_config_section.get('stream_url') or self.moonraker_webcam_config.get('stream_url'))
 
